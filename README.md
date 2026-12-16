@@ -4,8 +4,12 @@ This repository contains a docker orchestration to create a test environment wit
 
 ## Requirements
 
-* Up and running Docker Host and docker-compose
+* Up and running Docker Host and Docker Compose v2
 * **Do NOT use this Container in production environments** without further configuration!
+
+## Local development
+
+Start with `docker compose up -d`. Watch `docker compose logs -f db` until the server accepts connections. The published port is limited to this machine. Run `docker compose down` to stop the service and keep the database in `mysql-db/`.
 
 ## Info
 
@@ -14,7 +18,7 @@ This repository contains a docker orchestration to create a test environment wit
 * Connection String: 
 
   ```tcl
-  Server=localhost;Database=db;Uid=user;Pwd=password;
+  Server=127.0.0.1;Database=db;Uid=user;Pwd=password;
   ```
 
 * Stores the database data in a local folder: **mysql-db**
